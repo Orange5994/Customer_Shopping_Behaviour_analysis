@@ -1,4 +1,4 @@
-# 1. Customer Shopping Behaviour Analysis
+﻿# 1. Customer Shopping Behaviour Analysis
 
 An end-to-end analytics project on 3,900 retail purchases: the data is cleaned in
 Python, loaded into PostgreSQL, questioned with SQL, and presented in a Power BI
@@ -29,16 +29,16 @@ A retailer wants to know **who buys, how often and how much**, and whether
 discounts and subscriptions actually change behaviour. This project takes a raw
 transaction file and turns it into answers:
 
-1. **Python** – explore the data, fix missing values, clean column names and add
+1. **Python** â€“ explore the data, fix missing values, clean column names and add
    new features (age groups, purchase frequency in days).
-2. **PostgreSQL** – load the clean table and answer the business questions in SQL.
-3. **Power BI** – build an interactive dashboard of revenue, customers and products.
-4. **Report** – summarise the findings for stakeholders (the PDF in this repo).
+2. **PostgreSQL** â€“ load the clean table and answer the business questions in SQL.
+3. **Power BI** â€“ build an interactive dashboard of revenue, customers and products.
+4. **Report** â€“ summarise the findings for stakeholders (the PDF in this repo).
 
 ## 4. Features
 
 - Missing review ratings filled with the median rating of each product category.
-- Column names standardised (`purchase_amount`, `review_rating`, …).
+- Column names standardised (`purchase_amount`, `review_rating`, â€¦).
 - New features: `age_group` (4 quartile-based groups) and `purchase_frequency_days`.
 - Redundant column removed (`promo_code_used` matched `discount_applied` on every row).
 - Clean data written to PostgreSQL with SQLAlchemy.
@@ -64,27 +64,27 @@ Open `Customer_Dashboard.pbix` in Power BI Desktop to use the dashboard itself.
 
 ```text
 customer_shopping_behavior.csv
-        │  pandas: clean, impute, engineer features
-        ▼
+        â”‚  pandas: clean, impute, engineer features
+        â–¼
 Customer_shopping_Behaviour.ipynb
-        │  SQLAlchemy to_sql
-        ▼
+        â”‚  SQLAlchemy to_sql
+        â–¼
 PostgreSQL  (database CUSTOMER_BEHAVIOUR, table customer)
-        │  SQL business questions
-        ▼
-Power BI dashboard  ──▶  PDF report for stakeholders
+        â”‚  SQL business questions
+        â–¼
+Power BI dashboard  â”€â”€â–¶  PDF report for stakeholders
 ```
 
 ## 8. Project Structure
 
 ```text
 Customer_Shopping_Behaviour_analysis/
-├── customer_shopping_behavior.csv          # raw data: 3,900 rows, 18 columns
-├── Customer_shopping_Behaviour.ipynb       # cleaning, features, load to PostgreSQL
-├── Business Question and Sql.docx          # business questions and their SQL
-├── Customer_Dashboard.pbix                 # Power BI dashboard
-├── Customer-Shopping-Behavior-...pdf       # project report
-└── LICENSE
+â”œâ”€â”€ customer_shopping_behavior.csv          # raw data: 3,900 rows, 18 columns
+â”œâ”€â”€ Customer_shopping_Behaviour.ipynb       # cleaning, features, load to PostgreSQL
+â”œâ”€â”€ Business Question and Sql.docx          # business questions and their SQL
+â”œâ”€â”€ Customer_Dashboard.pbix                 # Power BI dashboard
+â”œâ”€â”€ Customer-Shopping-Behavior-...pdf       # project report
+â””â”€â”€ LICENSE
 ```
 
 ## 9. Installation & Setup
@@ -125,7 +125,7 @@ Table `customer` (one row per purchase), created by the notebook:
 | `subscription_status`, `shipping_type`, `payment_method` | text | |
 | `discount_applied` | text | Yes / No |
 | `previous_purchases` | integer | |
-| `frequency_of_purchases`, `purchase_frequency_days` | text, integer | e.g. Weekly → 7 |
+| `frequency_of_purchases`, `purchase_frequency_days` | text, integer | e.g. Weekly â†’ 7 |
 
 ## 13. Testing
 
@@ -134,7 +134,7 @@ after imputation, and that `promo_code_used` equals `discount_applied` before dr
 
 ## 14. Security
 
-Never commit database passwords. Read them from environment variables (section 11).
+Never commit database passwords. Read them from environment variables (`PGUSER`, `PGPASSWORD`, `PGHOST`, `PGPORT`, `PGDATABASE`).
 The dataset contains no real personal data.
 
 ## 15. Contributing
@@ -143,5 +143,5 @@ Suggestions are welcome: open an issue or a pull request.
 
 ## 16. Contact & Acknowledgements
 
-- Author: **Sahil Kumar** · GitHub [@Orange5994](https://github.com/Orange5994)
+- Author: **Sahil Kumar** Â· GitHub [@Orange5994](https://github.com/Orange5994)
 - Dataset: a public customer shopping behaviour dataset used for practice.
